@@ -17,7 +17,7 @@ Note that $\E[x_i] = p(G)$ for every $i$.
 % Recall that $A$ errs on $G$ iff $|\frac{1}{t}\cdot x_i - \chi(G)| > 1/3$, which is equivalent to $|\frac{1}{t}\cdot x_i - \chi(G)| > 1/3$.
 Additionally, note that if $\mathcal{A}'$ errs on $G$ then it must hold that $\left| \frac{1}{t}\cdot \sum_{i\in[t]} x_i - p(G) \right| > 1/6$.
 By the Chernoff bound, it holds that $t = O(\epsilon^{-2}\cdot \log(1/\delta))$ repetitions suffice to get that $\Pr\left[ \left|\frac{1}{t}\cdot\sum_{i\in[t]} x_i - p(G)\right| > \epsilon \right] \leq \delta$.
-Thus, using $\epsilon = 1/6$ and $\delta = 1/n^{10}$, we get that $t = O(\log n)$ repetitions suffices to get that $\mathcal{A}'$ errs on $G$ with probability less than $1/n^{10}$.
+Thus, using $\epsilon = 1/6$ and $\delta = 1/n^{10}$, we get that $t = O(\log n)$ repetitions suffice to get that $\mathcal{A}'$ errs on $G$ with probability less than $1/n^{10}$.
 
 % By the checkoff bound, 
 
@@ -31,7 +31,7 @@ $\mathcal{A}''$ outputs ``yes'' iff it found a $k$-clique.
 % The algorithm 
 $\mathcal{A}''$ partitions the set of nodes $V$ into $k+1$ arbitrary sets of size $n/(k+1)$, denoted $V_1,\ldots V_{k+1}$.
 For each $i\in [k+1]$, it runs algorithm $\mathcal{A}'$ on $G$ restricted to $V \setminus V_i$, denoted $G(V \setminus V_i)$. 
-It then recurses on the first $G(V \setminus V_i)$ that returned yes, or returns "fail" if no call returned yes.
+It then recurses on the first $G(V \setminus V_i)$ that returned yes, or returns ``fail'' if no call returned yes.
 At the base case, if the number of nodes in the graph is $k$, $\mathcal{A}''$ directly checks if the graph is a clique (in $O(k^2) = O(1)$ time), and returns yes iff it is indeed a clique.
 
 *We assume that algorithm $\mathcal{A}'$ makes $O(\log n)$ repetitions where $n$ is the \emph{original length} of the input.
@@ -152,10 +152,12 @@ Rearranging, we have:
 %     (x-x') + (2n)\cdot (y-y') + (2n)^2\cdot (z-z') = 0
 % $$
 We claim that it must follow that $x=x'$, $y=y'$ and $z=z'$, implying that $G$ contains a triangle.
-Indeed, applying module $n$ on Eq.~\eqref{eq:problem3}, we get that $x-x' = 0$, where we rely on the fact that $|x-x'| < n$.
-Applying module $n^2$ we get $\left( (x-x') + n\cdot (y-y') \right) (\text{mod } n^2) = 0$. 
+% Indeed, taking both sides of Eq.~\eqref{eq:problem3} modulo $n$,
+Indeed, applying modulo $n$ on both sides of Eq.~\eqref{eq:problem3},
+ we get that $x-x' = 0$, where we rely on the fact that $|x-x'| < n$.
+Applying modulo $n^2$ we get $\left( (x-x') + n\cdot (y-y') \right) (\text{mod } n^2) = 0$. 
 Since $(x-x') = 0$ and $n\cdot (y-y') < n^2$, it follows that $y-y' = 0$. 
-Applying module $n^3$ and proceeding analogously we get $z-z' = 0$, as desired.
+Applying modulo $n^3$ and proceeding analogously we get $z-z' = 0$, as desired.
 
 % It is left to verify that if there are three values in $(A,B,C)$, respectively, that sum to $0$ then $G$ contains a triangle.
 % Consider an
@@ -191,7 +193,7 @@ We compute $|S|$, $|A+B|$ and $|C+B|$ and answer ``yes'' iff:
 \end{align}
 
 \paragraph{Time complexity.} 
-We call the Sumset-Size algorithm three times and do additional linear-times operations. 
+We call the Sumset-Size algorithm three times and do additional linear-time operations. 
 Therefore, if the time complexity of the Sumset-Size algorithm is $O(n^{2-\epsilon})$, so is the time complexity of our algorithm.
 
 % We call the Sumset-Size algorithm three times, and 
